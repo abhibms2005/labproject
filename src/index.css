@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #121722;
+    --bg-card: #181f2e;
+    --bg-panel: #1d2536;
+    --border-color: #263044;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #121722;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Sleek slate-navy scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #121722;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #263044;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #37445e;
+  }
+}
+
+.font-mono,
+.code-font {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+
+/* Monaco container full height */
+.monaco-editor,
+.monaco-editor .overflow-guard {
+  border-radius: 0 0 4px 4px;
+}
