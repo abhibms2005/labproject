@@ -8,12 +8,12 @@ module.exports = {
     extend: {
       colors: {
         dark: {
-          bg: '#121722',
-          card: '#181f2e',
-          panel: '#1d2536',
-          border: '#263044',
-          subtle: '#151b28',
-          hover: '#1f2738'
+          bg: '#090d16',
+          card: '#0e1422',
+          panel: '#111827',
+          border: '#1c2536',
+          subtle: '#0c111d',
+          hover: '#161f30'
         },
         primary: {
           DEFAULT: '#3b82f6',

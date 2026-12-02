@@ -14,7 +14,7 @@ export const SecureArenaGate: React.FC<SecureArenaGateProps> = ({ onEnter, onBac
         <div className="flex items-center gap-3">
           <Lock className="w-5 h-5 text-[#38bdf8] shrink-0" />
           <h1 className="text-[21px] font-bold text-white leading-snug tracking-tight">
-            Secure arena — CIE 1 5N 3rd NOV 2026
+            Secure arena — CIE 2 5A to 5K 5th DEC 2026
           </h1>
         </div>
 

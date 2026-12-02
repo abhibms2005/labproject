@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --bg-main: #121722;
-    --bg-card: #181f2e;
-    --bg-panel: #1d2536;
-    --border-color: #263044;
+    --bg-main: #090d16;
+    --bg-card: #0e1422;
+    --bg-panel: #111827;
+    --border-color: #1c2536;
   }
 
   html,
@@ -17,7 +17,7 @@
     height: 100%;
     width: 100%;
     overflow: hidden;
-    background-color: #121722;
+    background-color: #090d16;
     color: #e2e8f0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
@@ -29,16 +29,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #121722;
+    background: #090d16;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #263044;
+    background: #1c2536;
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #37445e;
+    background: #2a364f;
   }
 }
 
@@ -51,4 +51,8 @@
 .monaco-editor,
 .monaco-editor .overflow-guard {
   border-radius: 0 0 4px 4px;
+}
+
+.monaco-editor .margin {
+  border-right: none !important;
 }

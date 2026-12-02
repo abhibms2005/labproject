@@ -210,8 +210,6 @@ BACK      -> pop & print 101 (stack: [])`
 
 def main():
     data = sys.stdin.read().split()
-    if not data:
-        return
 
     # Read the input
     q = int(data[0])
@@ -384,8 +382,6 @@ Circular max = Total - Min = 7 - (-3) = 10
 
 def main():
     data = sys.stdin.read().split()
-    if not data:
-        return
 
     # Read the input
     n = int(data[0])
@@ -543,8 +539,6 @@ push 4 -> [8, 4]
 
 def main():
     data = sys.stdin.read().split()
-    if not data:
-        return
 
     # Read the input tokens
     tokens = data
@@ -705,8 +699,6 @@ from collections import deque
 
 def main():
     data = sys.stdin.read().split()
-    if not data:
-        return
 
     # Read the input
     n1 = int(data[0])
@@ -883,8 +875,6 @@ Key 15 occurrences in buffer = 1
 
 def main():
     data = sys.stdin.read().split()
-    if not data:
-        return
 
     # Read the input
     cap, m = int(data[0]), int(data[1])

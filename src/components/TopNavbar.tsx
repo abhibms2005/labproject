@@ -3,11 +3,11 @@ import {
   ArrowLeft, 
   Users, 
   WifiOff, 
-  Clock, 
+  Timer, 
   Volume2, 
-  RotateCcw, 
+  History, 
   Trophy, 
-  LogOut 
+  Send 
 } from 'lucide-react';
 import { ProblemId } from '../types';
 
@@ -49,7 +49,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
   };
 
   return (
-    <header className="h-12 bg-[#121722] border-b border-[#263044] px-4 grid grid-cols-[1fr_auto_1fr] items-center select-none shrink-0 z-20">
+    <header className="h-12 bg-[#090d16] border-b border-[#1c2536] px-4 grid grid-cols-[1fr_auto_1fr] items-center select-none shrink-0 z-20">
       {/* Left: Back & Exam Title */}
       <div className="justify-self-start flex items-center gap-3 min-w-0">
         <button
@@ -61,10 +61,10 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           <ArrowLeft className="w-4 h-4" />
         </button>
         <span 
-          className="font-semibold text-[14px] tracking-wide text-slate-100 font-sans truncate max-w-[240px]" 
-          title="CIE 1 5N 3rd NOV 2026"
+          className="font-semibold text-[14px] tracking-wide text-slate-100 font-sans truncate max-w-[280px]" 
+          title="CIE 2 5A to 5K 5th DEC 2026"
         >
-          CIE 1 5N 3rd NOV 2026
+          CIE 2 5A to 5K 5th DEC 2026
         </span>
       </div>
 
@@ -83,14 +83,14 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
                   ? 'bg-[#3b82f6] text-white shadow-sm ring-1 ring-blue-400'
                   : isSolved
                   ? 'border border-emerald-500/70 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-900/40'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-[#181f2e]'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-[#0e1422]'
               }`}
               title={`Switch to Problem ${pid}${isSolved ? ' (Solved)' : ''}`}
             >
               <span>{pid}</span>
               {/* Solved green indicator dot on active problem */}
               {isSolved && isActive && (
-                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-emerald-400 rounded-full border border-[#121722]" />
+                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-emerald-400 rounded-full border border-[#090d16]" />
               )}
             </button>
           );
@@ -105,48 +105,51 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           <span>64</span>
         </div>
 
-        {/* 2. Subtle grey offline/proctor icon */}
-        <div className="flex items-center text-slate-500 cursor-default" title="Proctor status: Offline sync">
-          <WifiOff className="w-4 h-4" />
+        {/* 2, 3, 4. Grouped Offline icon, Timer, and Speaker icon */}
+        <div className="bg-[#0e1422] border border-[#1c2536] rounded-lg px-2.5 py-1 flex items-center gap-2.5">
+          {/* Subtle grey offline/proctor icon */}
+          <div className="flex items-center text-slate-500 cursor-default" title="Proctor status: Offline sync">
+            <WifiOff className="w-4 h-4" />
+          </div>
+
+          {/* Green monospace timer: ⏱ 01:30:41 */}
+          <div className="flex items-center gap-1.5 font-mono font-medium text-[#4ade80] cursor-default">
+            <Timer className="w-4 h-4 text-[#4ade80]" />
+            <span className="tracking-wider">{formatTimer(secondsRemaining)}</span>
+          </div>
+
+          {/* Muted green speaker icon */}
+          <div className="flex items-center text-emerald-400/80 cursor-default" title="Audio monitoring active">
+            <Volume2 className="w-4 h-4" />
+          </div>
         </div>
 
-        {/* 3. Green monospace timer: ⏱ 01:30:41 (Flat, crisp #4ade80) */}
-        <div className="flex items-center gap-1.5 font-mono font-medium text-[#4ade80] cursor-default">
-          <Clock className="w-4 h-4 text-[#4ade80]" />
-          <span className="tracking-wider">{formatTimer(secondsRemaining)}</span>
-        </div>
-
-        {/* 4. Muted green speaker icon */}
-        <div className="flex items-center text-emerald-400/80 cursor-default" title="Audio monitoring active">
-          <Volume2 className="w-4 h-4" />
-        </div>
-
-        {/* 5. ↻ History (Flat icon + text, no count badge) */}
+        {/* 5. History */}
         <button
           onClick={onOpenHistory}
           className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
           title="Submission History"
         >
-          <RotateCcw className="w-4 h-4 text-slate-400" />
+          <History className="w-4 h-4 text-slate-400" />
           <span>History</span>
         </button>
 
-        {/* 6. 🏆 (Flat trophy icon - muted slate to match History) */}
+        {/* 6. Leaderboard Trophy */}
         <button
           onClick={onOpenLeaderboard}
-          className="text-slate-400 hover:text-slate-200 transition-colors p-0.5"
+          className="bg-[#0e1422] border border-[#1c2536] hover:border-slate-500 rounded-md p-1.5 text-slate-300 hover:text-white transition-colors"
           title="View Leaderboard"
         >
           <Trophy className="w-4 h-4" />
         </button>
 
-        {/* 7. Finish (Flat subtle red text + small exit icon) */}
+        {/* 7. Finish */}
         <button
           onClick={onOpenFinish}
-          className="flex items-center gap-1 text-red-400 hover:text-red-300 hover:bg-red-500/10 px-2.5 py-1 rounded transition-colors font-medium ml-1"
+          className="bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 rounded-md px-2.5 py-1 text-[13px] font-medium flex items-center gap-1.5 transition-colors"
           title="Finish assessment"
         >
-          <LogOut className="w-3.5 h-3.5" />
+          <Send className="w-3.5 h-3.5" />
           <span>Finish</span>
         </button>
       </div>

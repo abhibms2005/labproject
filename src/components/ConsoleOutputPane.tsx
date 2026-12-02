@@ -32,18 +32,18 @@ export const ConsoleOutputPane: React.FC<ConsoleOutputPaneProps> = ({
 
   return (
     <div 
-      className="flex flex-col bg-[#121722] border-t border-[#263044] select-text overflow-hidden shrink-0"
+      className="flex flex-col bg-[#090d16] border-t border-[#1c2536] select-text overflow-hidden shrink-0"
       style={{ height: `${height}px` }}
     >
       {/* Console Tab Header: Clean, Iconless Tabs with Underline Indicator */}
-      <div className="h-10 bg-[#141a26] border-b border-[#263044] px-4 flex items-center justify-between select-none shrink-0">
+      <div className="h-10 bg-[#090d16] border-b border-[#1c2536] px-4 flex items-center justify-between select-none shrink-0">
         <div className="flex items-center gap-4 h-full">
           {/* Sample Tests Tab: No icon, plain 'Sample Tests' initially, 'Sample Tests 2/2' after run */}
           <button
             onClick={() => onSelectConsoleTab('sample')}
             className={`h-full text-[13.5px] flex items-center gap-1.5 transition-colors ${
               activeConsoleTab === 'sample'
-                ? 'text-blue-400 font-semibold border-b-2 border-blue-500'
+                ? 'text-white font-semibold border-b-2 border-blue-500'
                 : 'text-slate-400 hover:text-slate-200 font-medium border-b-2 border-transparent'
             }`}
           >
@@ -64,7 +64,7 @@ export const ConsoleOutputPane: React.FC<ConsoleOutputPaneProps> = ({
             onClick={() => onSelectConsoleTab('custom')}
             className={`h-full text-[13.5px] flex items-center transition-colors ${
               activeConsoleTab === 'custom'
-                ? 'text-blue-400 font-semibold border-b-2 border-blue-500'
+                ? 'text-white font-semibold border-b-2 border-blue-500'
                 : 'text-slate-400 hover:text-slate-200 font-medium border-b-2 border-transparent'
             }`}
           >
@@ -76,7 +76,7 @@ export const ConsoleOutputPane: React.FC<ConsoleOutputPaneProps> = ({
             onClick={() => onSelectConsoleTab('output')}
             className={`h-full text-[13.5px] flex items-center gap-1.5 transition-colors ${
               activeConsoleTab === 'output'
-                ? 'text-blue-400 font-semibold border-b-2 border-blue-500'
+                ? 'text-white font-semibold border-b-2 border-blue-500'
                 : 'text-slate-400 hover:text-slate-200 font-medium border-b-2 border-transparent'
             }`}
           >
@@ -156,10 +156,10 @@ export const ConsoleOutputPane: React.FC<ConsoleOutputPaneProps> = ({
                     return (
                       <div
                         key={tc.id}
-                        className="border border-[#263044] rounded-md bg-[#181f2e] overflow-hidden"
+                        className="border border-[#1c2536] rounded-md bg-[#0e1422] overflow-hidden"
                       >
                         {/* Sample Card Header */}
-                        <div className="bg-[#1d2536] px-3 py-1.5 flex items-center justify-between border-b border-[#263044] text-xs font-semibold text-slate-300">
+                        <div className="bg-[#111827] px-3 py-1.5 flex items-center justify-between border-b border-[#1c2536] text-xs font-semibold text-slate-300">
                           <div className="flex items-center gap-2">
                             {passed === true ? (
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -189,7 +189,7 @@ export const ConsoleOutputPane: React.FC<ConsoleOutputPaneProps> = ({
                               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
                                 INPUT
                               </span>
-                              <pre className="p-2 bg-[#121722] border border-[#263044] rounded text-slate-200 whitespace-pre-wrap">
+                              <pre className="p-2 bg-[#090d16] border border-[#1c2536] rounded text-slate-200 whitespace-pre-wrap">
                                 {tc.input}
                               </pre>
                             </div>
@@ -198,7 +198,7 @@ export const ConsoleOutputPane: React.FC<ConsoleOutputPaneProps> = ({
                               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
                                 EXPECTED
                               </span>
-                              <pre className="p-2 bg-[#121722] border border-[#263044] rounded text-emerald-400 whitespace-pre-wrap">
+                              <pre className="p-2 bg-[#090d16] border border-[#1c2536] rounded text-emerald-400 whitespace-pre-wrap">
                                 {tc.expectedOutput}
                               </pre>
                             </div>
@@ -255,7 +255,7 @@ export const ConsoleOutputPane: React.FC<ConsoleOutputPaneProps> = ({
               value={customInputText}
               onChange={(e) => setCustomInputText(e.target.value)}
               placeholder="Paste or type test input data here..."
-              className="w-full flex-1 min-h-[100px] p-2.5 font-mono text-xs bg-[#121722] border border-[#263044] rounded text-slate-200 focus:outline-none focus:border-blue-500 resize-none"
+              className="w-full flex-1 min-h-[100px] p-2.5 font-mono text-xs bg-[#090d16] border border-[#1c2536] rounded text-slate-200 focus:outline-none focus:border-blue-500 resize-none"
             />
           </div>
         )}
@@ -306,10 +306,10 @@ export const ConsoleOutputPane: React.FC<ConsoleOutputPaneProps> = ({
 
                 {/* If custom input was run */}
                 {evaluation.isCustomInput && evaluation.results[0] && (
-                  <div className="border border-[#263044] rounded bg-[#181f2e] p-3 font-mono text-xs space-y-2">
+                  <div className="border border-[#1c2536] rounded bg-[#0e1422] p-3 font-mono text-xs space-y-2">
                     <div>
                       <span className="text-[10px] text-slate-400 uppercase block mb-1">Standard Output</span>
-                      <pre className="p-2 bg-[#121722] border border-[#263044] rounded text-slate-200 whitespace-pre-wrap">
+                      <pre className="p-2 bg-[#090d16] border border-[#1c2536] rounded text-slate-200 whitespace-pre-wrap">
                         {evaluation.results[0].actualOutput || '[No output produced]'}
                       </pre>
                     </div>

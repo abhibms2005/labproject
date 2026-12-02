@@ -373,7 +373,7 @@ export const App: React.FC = () => {
               Exam Submitted Successfully
             </h1>
             <p className="text-xs text-slate-400 mt-1">
-              Assessment CIE 1 5N 3rd NOV 2026 has concluded.
+              Assessment CIE 2 5A to 5K 5th DEC 2026 has concluded.
             </p>
           </div>
           <div className="bg-[#0b0f19] border border-[#1e293b] rounded-lg p-4 space-y-2 text-xs font-mono">
@@ -411,7 +411,7 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#121722] text-slate-100">
+    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#090d16] text-slate-100">
       {/* 1. Top Navigation Bar */}
       <TopNavbar
         activeProblemId={activeProblemId}
@@ -456,7 +456,7 @@ export const App: React.FC = () => {
         {/* Draggable Vertical Splitter Handle */}
         <div
           onMouseDown={handleWorkspaceDividerMouseDown}
-          className="w-1.5 bg-[#121722] hover:bg-blue-600/50 border-x border-[#263044] cursor-col-resize flex items-center justify-center group shrink-0 select-none z-10 transition-colors"
+          className="w-1.5 bg-[#090d16] hover:bg-blue-600/50 border-x border-[#1c2536] cursor-col-resize flex items-center justify-center group shrink-0 select-none z-10 transition-colors"
           title="Drag left or right to resize workspace panes"
         >
           <div className="w-0.5 h-8 bg-slate-600 group-hover:bg-blue-400 rounded-full transition-colors" />

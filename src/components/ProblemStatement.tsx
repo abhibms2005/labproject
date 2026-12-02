@@ -57,9 +57,9 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
   const hasResult = evaluation !== null;
 
   return (
-    <div className="relative flex flex-col h-full bg-[#181f2e] border-r border-[#263044] select-text">
+    <div className="relative flex flex-col h-full bg-[#090d16] border-r border-[#1c2536] select-text">
       {/* Top Tab Bar: Clean text-only tabs (h-11 flush with editor action bar) */}
-      <div className="h-11 bg-[#141a26] border-b border-[#263044] px-4 flex items-center shrink-0">
+      <div className="h-11 bg-[#090d16] border-b border-[#1c2536] px-4 flex items-center shrink-0">
         <div className="flex items-center gap-4 h-full">
           {/* Tab 1: Description */}
           <button
@@ -110,7 +110,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
                 <button
                   onClick={onPrevProblem}
                   disabled={!hasPrev}
-                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-[#1d2536] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-[#111827] disabled:opacity-30 disabled:pointer-events-none transition-colors"
                   title="Previous Problem (Ctrl+[)"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -118,7 +118,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
                 <button
                   onClick={onNextProblem}
                   disabled={!hasNext}
-                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-[#1d2536] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-[#111827] disabled:opacity-30 disabled:pointer-events-none transition-colors"
                   title="Next Problem (Ctrl+])"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -155,7 +155,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
               <h3 className="text-[17px] font-bold text-slate-100 font-sans">
                 {problem.walkthrough.title}
               </h3>
-              <pre className="bg-[#162038] border border-[#253659] rounded p-4 font-mono text-[13.5px] text-slate-200 whitespace-pre overflow-x-auto leading-relaxed shadow-sm">
+              <pre className="bg-[#0e1422] border border-[#1c2536] rounded p-4 font-mono text-[13.5px] text-slate-200 whitespace-pre overflow-x-auto leading-relaxed shadow-sm">
                 {problem.walkthrough.traceText}
               </pre>
             </div>
@@ -185,7 +185,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
             <h3 className="text-[14px] font-semibold text-slate-200">
               Input Format
             </h3>
-            <div className="bg-[#1d2536] border border-[#263044] rounded p-3.5 text-[13.5px] font-mono text-slate-200 whitespace-pre-wrap leading-relaxed">
+            <div className="bg-[#0e1422] border border-[#1c2536] rounded p-3.5 text-[13.5px] font-mono text-slate-200 whitespace-pre-wrap leading-relaxed">
               {problem.inputFormat}
             </div>
           </div>
@@ -195,7 +195,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
             <h3 className="text-[14px] font-semibold text-slate-200">
               Output Format
             </h3>
-            <div className="bg-[#1d2536] border border-[#263044] rounded p-3.5 text-[13.5px] font-mono text-slate-200 whitespace-pre-wrap leading-relaxed">
+            <div className="bg-[#0e1422] border border-[#1c2536] rounded p-3.5 text-[13.5px] font-mono text-slate-200 whitespace-pre-wrap leading-relaxed">
               {problem.outputFormat}
             </div>
           </div>
@@ -205,7 +205,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
             <h3 className="text-[14px] font-semibold text-slate-200">
               Constraints
             </h3>
-            <div className="bg-[#1d2536] border border-[#263044] rounded p-3.5 text-[13.5px] font-mono text-slate-300 space-y-1.5">
+            <div className="bg-[#0e1422] border border-[#1c2536] rounded p-3.5 text-[13.5px] font-mono text-slate-300 space-y-1.5">
               {problem.constraints.map((c, i) => (
                 <div key={i} className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
@@ -221,11 +221,11 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
               Examples
             </h3>
             {problem.examples.map((ex) => (
-              <div key={ex.id} className="border border-[#263044] rounded-md overflow-hidden bg-[#181f2e]">
-                <div className="bg-[#1d2536] px-3.5 py-2 text-[13px] font-semibold text-slate-300 border-b border-[#263044] flex items-center justify-between">
+              <div key={ex.id} className="border border-[#1c2536] rounded-md overflow-hidden bg-[#0c111d]">
+                <div className="bg-[#0e1422] px-3.5 py-2 text-[13px] font-semibold text-slate-300 border-b border-[#1c2536] flex items-center justify-between">
                   <span>Example {ex.id}</span>
                 </div>
-                <div className="grid grid-cols-2 divide-x divide-[#263044]">
+                <div className="grid grid-cols-2 divide-x divide-[#1c2536]">
                   <div className="p-3">
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
@@ -243,7 +243,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
                         )}
                       </button>
                     </div>
-                    <pre className="font-mono text-[13.5px] text-slate-200 bg-[#121722] p-3 rounded border border-[#263044] overflow-x-auto whitespace-pre-wrap">
+                    <pre className="font-mono text-[13.5px] text-slate-200 bg-[#090d16] p-3 rounded border border-[#1c2536] overflow-x-auto whitespace-pre-wrap">
                       {ex.input}
                     </pre>
                   </div>
@@ -265,14 +265,14 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
                         )}
                       </button>
                     </div>
-                    <pre className="font-mono text-[13.5px] text-emerald-400 bg-[#121722] p-3 rounded border border-[#263044] overflow-x-auto whitespace-pre-wrap">
+                    <pre className="font-mono text-[13.5px] text-emerald-400 bg-[#090d16] p-3 rounded border border-[#1c2536] overflow-x-auto whitespace-pre-wrap">
                       {ex.output}
                     </pre>
                   </div>
                 </div>
 
                 {ex.explanation && (
-                  <div className="px-3.5 py-2 bg-[#141a26] border-t border-[#263044] text-[12px] text-slate-400">
+                  <div className="px-3.5 py-2 bg-[#090d16] border-t border-[#1c2536] text-[12px] text-slate-400">
                     <span className="font-semibold text-slate-300">Explanation: </span>
                     {ex.explanation}
                   </div>
@@ -293,7 +293,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
           )}
 
           {/* Unpinned Footer Info inside scrollable content */}
-          <div className="border-t border-[#263044] pt-4 pb-12 flex flex-col gap-1.5 select-none">
+          <div className="border-t border-[#1c2536] pt-4 pb-12 flex flex-col gap-1.5 select-none">
             {/* Line 1: Scoring: ICPC */}
             <div className="text-slate-300 font-medium text-[13px]">
               Scoring: ICPC
@@ -306,12 +306,12 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
 
             {/* Line 3: Keyboard Shortcut Badges */}
             <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-mono pt-1">
-              <span className="bg-[#1e2738] px-1.5 py-0.5 rounded border border-[#263044] text-slate-300 text-[10px]">
+              <span className="bg-[#0e1422] px-1.5 py-0.5 rounded border border-[#1c2536] text-slate-300 text-[10px]">
                 Ctrl+Shift+Enter
               </span>
               <span className="text-[11px] text-slate-400 font-sans">Submit</span>
               <span className="text-slate-600">·</span>
-              <span className="bg-[#1e2738] px-1.5 py-0.5 rounded border border-[#263044] text-slate-300 text-[10px]">
+              <span className="bg-[#0e1422] px-1.5 py-0.5 rounded border border-[#1c2536] text-slate-300 text-[10px]">
                 Ctrl+[/]
               </span>
               <span className="text-[11px] text-slate-400 font-sans">Navigate</span>
@@ -345,7 +345,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
               </div>
 
               {/* Stats Row */}
-              <div className="grid grid-cols-4 gap-2 bg-[#141a26] border border-[#263044] p-3 rounded-lg text-center font-mono">
+              <div className="grid grid-cols-4 gap-2 bg-[#0e1422] border border-[#1c2536] p-3 rounded-lg text-center font-mono">
                 <div>
                   <div className="text-sm font-bold text-slate-100">
                     {evaluation.passedCount} / {evaluation.totalCount}
@@ -403,11 +403,11 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
                     return (
                       <div
                         key={res.testIndex}
-                        className="border border-[#263044] rounded bg-[#141a26] overflow-hidden transition-colors"
+                        className="border border-[#1c2536] rounded bg-[#0e1422] overflow-hidden transition-colors"
                       >
                         <div
                           onClick={() => toggleTestExpand(res.testIndex)}
-                          className="px-3 py-2 flex items-center justify-between cursor-pointer hover:bg-[#1d2536] text-xs select-none"
+                          className="px-3 py-2 flex items-center justify-between cursor-pointer hover:bg-[#111827] text-xs select-none"
                         >
                           {/* Left: Icon, Label, Badge, Error Pill */}
                           <div className="flex items-center gap-2.5">
@@ -422,11 +422,11 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
                             </span>
 
                             {res.isSample ? (
-                              <span className="bg-[#263044] text-slate-300 text-[10px] px-1.5 py-0.2 rounded font-mono font-medium">
+                              <span className="bg-[#1c2536] text-slate-300 text-[10px] px-1.5 py-0.2 rounded font-mono font-medium">
                                 sample
                               </span>
                             ) : (
-                              <span className="bg-[#181f2e] border border-[#263044] text-slate-400 text-[10px] px-1.5 py-0.2 rounded font-mono flex items-center gap-1">
+                              <span className="bg-[#0c111d] border border-[#1c2536] text-slate-400 text-[10px] px-1.5 py-0.2 rounded font-mono flex items-center gap-1">
                                 <Lock className="w-2.5 h-2.5" />
                                 hidden
                               </span>
@@ -452,7 +452,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
 
                         {/* Expanded details */}
                         {isExpanded && (
-                          <div className="p-3 bg-[#121722] border-t border-[#263044] text-xs font-mono space-y-2">
+                          <div className="p-3 bg-[#090d16] border-t border-[#1c2536] text-xs font-mono space-y-2">
                             {!res.isSample ? (
                               <div className="p-2.5 bg-red-950/40 border border-red-900/70 rounded text-[11px] text-red-300 space-y-1 font-sans">
                                 <div className="font-semibold text-red-200">
@@ -466,16 +466,16 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
                               <div className="space-y-2">
                                 <div>
                                   <span className="text-[10px] text-slate-400 uppercase block mb-0.5">Input</span>
-                                  <pre className="p-2 bg-[#181f2e] border border-[#263044] rounded text-slate-200 whitespace-pre-wrap">{res.input}</pre>
+                                  <pre className="p-2 bg-[#0e1422] border border-[#1c2536] rounded text-slate-200 whitespace-pre-wrap">{res.input}</pre>
                                 </div>
                                 <div className="grid grid-cols-2 gap-2">
                                   <div>
                                     <span className="text-[10px] text-slate-400 uppercase block mb-0.5">Expected Output</span>
-                                    <pre className="p-2 bg-[#181f2e] border border-[#263044] rounded text-emerald-400 whitespace-pre-wrap">{res.expectedOutput}</pre>
+                                    <pre className="p-2 bg-[#0e1422] border border-[#1c2536] rounded text-emerald-400 whitespace-pre-wrap">{res.expectedOutput}</pre>
                                   </div>
                                   <div>
                                     <span className="text-[10px] text-slate-400 uppercase block mb-0.5">Your Output</span>
-                                    <pre className={`p-2 rounded whitespace-pre-wrap border ${res.passed ? 'bg-[#181f2e] border-[#263044] text-emerald-400' : 'bg-red-950/40 border-red-900/60 text-red-300'}`}>{res.actualOutput || (res.error ? '[Execution Error]' : '[Empty]')}</pre>
+                                    <pre className={`p-2 rounded whitespace-pre-wrap border ${res.passed ? 'bg-[#0e1422] border-[#1c2536] text-emerald-400' : 'bg-red-950/40 border-red-900/60 text-red-300'}`}>{res.actualOutput || (res.error ? '[Execution Error]' : '[Empty]')}</pre>
                                   </div>
                                 </div>
                               </div>
@@ -528,7 +528,7 @@ export const ProblemStatement: React.FC<ProblemStatementProps> = ({
         </div>
 
         {/* Floating Pill: completely unchanged when not hovered */}
-        <div className="rounded-full bg-[#182235] px-3 py-1.5 text-xs text-slate-300 flex items-center gap-2 border border-[#2a364f] shadow-lg cursor-pointer">
+        <div className="rounded-full bg-[#0e1422] px-3 py-1.5 text-xs text-slate-300 flex items-center gap-2 border border-[#1c2536] shadow-lg cursor-pointer">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
           <span className="text-emerald-400 font-medium">100%</span>
           <Camera className="w-3.5 h-3.5 text-slate-400 shrink-0" />
