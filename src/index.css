@@ -4,6 +4,13 @@
 
 @layer base {
   :root {
+    --bg-main: #ffffff;
+    --bg-card: #f8fafc;
+    --bg-panel: #f1f5f9;
+    --border-color: #e2e8f0;
+  }
+
+  html.dark {
     --bg-main: #090d16;
     --bg-card: #0e1422;
     --bg-panel: #111827;
@@ -17,27 +24,45 @@
     height: 100%;
     width: 100%;
     overflow: hidden;
-    background-color: #090d16;
-    color: #e2e8f0;
+    background-color: #ffffff;
+    color: #0f172a;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
-  /* Sleek slate-navy scrollbar */
+  html.dark,
+  html.dark body {
+    background-color: #090d16;
+    color: #e2e8f0;
+  }
+
+  /* Sleek scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #090d16;
+    background: #f8fafc;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1c2536;
+    background: #cbd5e1;
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  html.dark ::-webkit-scrollbar-track {
+    background: #090d16;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #1c2536;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover {
     background: #2a364f;
   }
 }

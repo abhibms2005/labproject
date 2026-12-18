@@ -1,4 +1,4 @@
-export type ProblemId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+export type ProblemId = 'A' | 'B' | 'C' | 'D';
 
 export interface WalkthroughData {
   title: string;
@@ -29,7 +29,7 @@ export interface Problem {
   timeLimit: string;
   memoryLimit: string;
   intro: string;
-  walkthrough: WalkthroughData;
+  walkthrough?: WalkthroughData;
   description: string;
   task: string;
   inputFormat: string;

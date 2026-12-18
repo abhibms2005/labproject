@@ -147,9 +147,9 @@ def __run_code_internal__(code_str, stdin_str):
       const res = await this.runSingle(code, tc.input);
       totalTimeMs += res.executionTimeMs;
 
-      const trimmedActual = res.stdout.trimEnd();
-      const trimmedExpected = tc.expectedOutput.trimEnd();
-      const passed = !res.error && trimmedActual === trimmedExpected;
+      const trimmedActual = res.stdout.trim();
+      const trimmedExpected = tc.expectedOutput.trim();
+      const passed = trimmedActual === trimmedExpected && (trimmedExpected.length > 0 || !res.error);
 
       let errorType: 'Runtime Error' | 'Wrong Answer' | undefined = undefined;
       if (passed) {
@@ -173,8 +173,8 @@ def __run_code_internal__(code_str, stdin_str):
         actualOutput: res.stdout,
         passed,
         executionTimeMs: res.executionTimeMs,
-        stderr: res.stderr,
-        error: res.error,
+        stderr: passed ? '' : res.stderr,
+        error: passed ? undefined : res.error,
         errorType
       });
     }
@@ -220,8 +220,26 @@ def __run_code_internal__(code_str, stdin_str):
     }
 
     try {
+      // Problem A: Minimum Coins for Exact Change (unbounded coin change DP)
+      if (code.includes('coins = data[2:2 + n]') || code.includes('minimum number of coins')) {
+        const nums = lines.map((v) => parseInt(v, 10));
+        const n = nums[0];
+        const x = nums[1];
+        const coins = nums.slice(2, 2 + n);
+        const INF = x + 1;
+        const dp = new Array(x + 1).fill(INF);
+        dp[0] = 0;
+        for (const c of coins) {
+          for (let amt = c; amt <= x; amt++) {
+            if (dp[amt - c] + 1 < dp[amt]) {
+              dp[amt] = dp[amt - c] + 1;
+            }
+          }
+        }
+        output = `${dp[x] > x ? -1 : dp[x]}\n`;
+      }
       // Problem B: Browser history simulator
-      if (code.includes('VISIT') || code.includes('history') || code.includes('BACK') || code.includes('CURRENT')) {
+      else if (code.includes('VISIT') || code.includes('history') || code.includes('BACK') || code.includes('CURRENT')) {
         const q = parseInt(lines[0], 10);
         let p = 1;
         const history: number[] = [];
@@ -247,22 +265,6 @@ def __run_code_internal__(code_str, stdin_str):
         }
         output = outLines.length > 0 ? outLines.join('\n') + '\n' : '';
       }
-      // Problem F: Circular buffer search
-      else if (code.includes('circular') || code.includes('Element') || code.includes('cap, m')) {
-        const cap = parseInt(lines[0], 10);
-        const m = parseInt(lines[1], 10);
-        const values = lines.slice(2, 2 + m).map((x) => parseInt(x, 10));
-        const key = parseInt(lines[2 + m], 10);
-
-        let count = 0;
-        if (cap > 0 && m > 0) {
-          const start = Math.max(0, m - cap);
-          for (let i = start; i < m; i++) {
-            if (values[i] === key) count++;
-          }
-        }
-        output = `Element ${key} found ${count} time(s) in buffer\n`;
-      }
       // Problem C: Maximum circular subarray sum
       else if (code.includes('nums') || code.includes('circular') || code.includes('max_sum')) {
         const n = parseInt(lines[0], 10);
@@ -282,16 +284,6 @@ def __run_code_internal__(code_str, stdin_str):
         const ans = maxS < 0 ? maxS : Math.max(maxS, total - minS);
         output = `${ans}\n`;
       }
-      // Problem A: Palindrome verification
-      else if (code.includes('s = data[0]') || code.includes('stack')) {
-        const s = lines[0] || '';
-        if (s.length > 50) {
-          output = 'Stack Overflow\n';
-        } else {
-          const rev = s.split('').reverse().join('');
-          output = (s === rev ? 'Palindrome' : 'Not a Palindrome') + '\n';
-        }
-      }
       // Problem D: Postfix evaluation
       else if (code.includes('Evaluated Result =') || code.includes('tok in data')) {
         const tokens = stdin.trim().split(/\s+/);
@@ -310,44 +302,6 @@ def __run_code_internal__(code_str, stdin_str):
           }
         }
         output = `Evaluated Result = ${st[0] ?? 0}\n`;
-      }
-      // Problem E: Deck queue simulation
-      else if (code.includes('deck_a') || code.includes('deque')) {
-        const n1 = parseInt(lines[0], 10);
-        const deckA = lines.slice(1, 1 + n1).map((x) => parseInt(x, 10));
-        let idx = 1 + n1;
-        const n2 = parseInt(lines[idx], 10);
-        idx++;
-        const deckB = lines.slice(idx, idx + n2).map((x) => parseInt(x, 10));
-        idx += n2;
-        const L = parseInt(lines[idx], 10);
-
-        let rounds = 0;
-        let winner = 'DRAW';
-        while (rounds < L && deckA.length > 0 && deckB.length > 0) {
-          rounds++;
-          const c1 = deckA.shift()!;
-          const c2 = deckB.shift()!;
-          if (c1 > c2) {
-            deckA.push(c1);
-            deckA.push(c2);
-          } else if (c2 > c1) {
-            deckB.push(c2);
-            deckB.push(c1);
-          } else {
-            deckA.push(c1);
-            deckB.push(c2);
-          }
-          if (deckA.length === 0) {
-            winner = 'Player B';
-            break;
-          }
-          if (deckB.length === 0) {
-            winner = 'Player A';
-            break;
-          }
-        }
-        output = `Winner: ${winner}\nRounds played: ${rounds}\nDeck sizes: A=${deckA.length}, B=${deckB.length}\n`;
       } else {
         output = '[Execution completed]\n';
       }

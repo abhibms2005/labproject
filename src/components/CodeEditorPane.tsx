@@ -182,17 +182,17 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#090d16] select-none overflow-hidden">
+    <div className="flex flex-col h-full bg-white dark:bg-[#090d16] select-none overflow-hidden">
       {/* Row 1: Top Action Bar (Right-aligned: ▷ Run sample tests & Submit - h-11 flush with left tab bar) */}
-      <div className="h-11 bg-[#090d16] border-b border-[#1c2536] px-4 flex items-center justify-end gap-2.5 shrink-0 z-20">
+      <div className="h-11 bg-white dark:bg-[#090d16] border-b border-[#e2e8f0] dark:border-[#1c2536] px-4 flex items-center justify-end gap-2.5 shrink-0 z-20">
         {/* Run Sample Tests Button */}
         <button
           onClick={onRunSampleTests}
           disabled={isRunning}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#0e1422] hover:bg-[#111827] text-slate-200 border border-[#1c2536] rounded text-[13px] font-semibold transition-colors disabled:opacity-50"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 dark:bg-[#0e1422] dark:hover:bg-[#111827] dark:text-slate-200 dark:border-[#1c2536] rounded text-[13px] font-semibold transition-colors disabled:opacity-50"
           title="Run code against sample test cases without submitting"
         >
-          <Play className="w-3.5 h-3.5 text-slate-300 stroke-[2] fill-transparent" />
+          <Play className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300 stroke-[2] fill-transparent" />
           <span>Run sample tests</span>
         </button>
 
@@ -200,7 +200,7 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
         <button
           onClick={onSubmitSolution}
           disabled={isRunning || remainingSubmissions <= 0}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#38bdf8] hover:bg-[#52c7fa] text-[#08111e] rounded-md text-[13px] font-semibold shadow-sm transition-colors disabled:opacity-50"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1e3a5f] hover:bg-[#172e4c] text-white dark:bg-[#38bdf8] dark:hover:bg-[#52c7fa] dark:text-[#08111e] rounded-md text-[13px] font-semibold shadow-sm transition-colors disabled:opacity-50"
           title="Submit solution for grading (Ctrl+Shift+Enter)"
         >
           <Send className="w-3.5 h-3.5 stroke-[2]" />
@@ -209,22 +209,22 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
       </div>
 
       {/* Row 2: Editor Sub-Toolbar (Left-aligned: </> Python v | Right-aligned: 3 utility icons) */}
-      <div className="h-10 bg-[#090d16] border-b border-[#1c2536] px-4 flex items-center justify-between shrink-0 z-10 text-slate-400 text-[13px]">
+      <div className="h-10 bg-[#f8fafc] dark:bg-[#090d16] border-b border-[#e2e8f0] dark:border-[#1c2536] px-4 flex items-center justify-between shrink-0 z-10 text-slate-600 dark:text-slate-400 text-[13px]">
         {/* Left: Language Selector Dropdown */}
         <div className="relative">
           <button
             onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
-            className="w-[155px] flex items-center justify-between px-3 py-1.5 text-[13.5px] font-medium text-slate-100 bg-[#0e1422] border border-[#1c2536] rounded-md hover:text-white transition-colors"
+            className="w-[155px] flex items-center justify-between px-3 py-1.5 text-[13.5px] font-medium text-slate-800 bg-white border border-[#cbd5e1] hover:text-slate-950 dark:text-slate-100 dark:bg-[#0e1422] dark:border-[#1c2536] dark:hover:text-white rounded-md transition-colors"
           >
             <span className="flex items-center gap-2">
-              <Code2 className="w-3.5 h-3.5 text-slate-300" />
+              <Code2 className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
               <span>{selectedLanguage}</span>
             </span>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+            <ChevronDown className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           </button>
 
           {isLangDropdownOpen && (
-            <div className="absolute left-0 mt-1 w-32 bg-[#0e1422] border border-[#1c2536] rounded shadow-xl py-1 z-30 font-sans text-xs">
+            <div className="absolute left-0 mt-1 w-32 bg-white dark:bg-[#0e1422] border border-[#e2e8f0] dark:border-[#1c2536] rounded shadow-xl py-1 z-30 font-sans text-xs">
               {(['Python', 'C++', 'Java', 'SQL'] as const).map((lang) => (
                 <button
                   key={lang}
@@ -238,8 +238,8 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
                       }
                     }
                   }}
-                  className={`w-full text-left px-3 py-1.5 hover:bg-[#111827] transition-colors flex items-center justify-between ${
-                    selectedLanguage === lang ? 'text-blue-400 font-semibold' : 'text-slate-300'
+                  className={`w-full text-left px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-[#111827] transition-colors flex items-center justify-between ${
+                    selectedLanguage === lang ? 'text-blue-600 dark:text-blue-400 font-semibold' : 'text-slate-700 dark:text-slate-300'
                   }`}
                 >
                   <span>{lang}</span>
@@ -254,7 +254,7 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={onResetCode}
-            className="p-1.5 hover:text-slate-200 hover:bg-[#111827] rounded transition-colors"
+            className="p-1.5 hover:text-slate-900 hover:bg-slate-200/70 dark:hover:text-slate-200 dark:hover:bg-[#111827] rounded transition-colors"
             title="Reset to original starter code"
           >
             <RotateCcw className="w-4 h-4" />
@@ -262,7 +262,7 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
 
           <button
             onClick={() => setIsSettingsOpen(true)}
-            className="p-1.5 hover:text-slate-200 hover:bg-[#111827] rounded transition-colors"
+            className="p-1.5 hover:text-slate-900 hover:bg-slate-200/70 dark:hover:text-slate-200 dark:hover:bg-[#111827] rounded transition-colors"
             title="Editor Typography & Settings"
           >
             <Settings className="w-4 h-4" />
@@ -270,7 +270,7 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
 
           <button
             onClick={toggleFullscreen}
-            className="p-1.5 hover:text-slate-200 hover:bg-[#111827] rounded transition-colors"
+            className="p-1.5 hover:text-slate-900 hover:bg-slate-200/70 dark:hover:text-slate-200 dark:hover:bg-[#111827] rounded transition-colors"
             title="Toggle Fullscreen"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -315,7 +315,7 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
       {/* Draggable Divider Handle between Editor and Console */}
       <div
         onMouseDown={handleMouseDown}
-        className="h-1.5 bg-[#090d16] hover:bg-blue-600/40 border-y border-[#1c2536] cursor-row-resize flex items-center justify-center transition-colors group shrink-0 select-none"
+        className="h-1.5 bg-[#f1f5f9] dark:bg-[#090d16] hover:bg-blue-500/30 dark:hover:bg-blue-600/40 border-y border-[#e2e8f0] dark:border-[#1c2536] cursor-row-resize flex items-center justify-center transition-colors group shrink-0 select-none"
         title="Drag up or down to resize console"
       >
         <GripHorizontal className="w-4 h-2.5 text-slate-500 group-hover:text-blue-400 transition-colors" />

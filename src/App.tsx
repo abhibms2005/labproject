@@ -14,6 +14,47 @@ import { realtimeSync } from './services/realtimeSync';
 import { CheckCircle2, Lock, ArrowLeft } from 'lucide-react';
 
 export const App: React.FC = () => {
+  // Theme state ('light' | 'dark'), defaulting to 'light' and persisted in localStorage
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      const saved = localStorage.getItem('exam_portal_theme');
+      return saved === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+      root.classList.remove('light');
+    } else {
+      root.classList.add('light');
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('exam_portal_theme', theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'd') {
+        e.preventDefault();
+        toggleTheme();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [toggleTheme]);
+
   // Pre-exam Secure Arena entry gate state
   const [hasEnteredArena, setHasEnteredArena] = useState<boolean>(false);
 
@@ -48,9 +89,7 @@ export const App: React.FC = () => {
     A: null,
     B: null,
     C: null,
-    D: null,
-    E: null,
-    F: null
+    D: null
   });
 
   // Sample tests run results per problem (for bottom console)
@@ -58,9 +97,7 @@ export const App: React.FC = () => {
     A: null,
     B: null,
     C: null,
-    D: null,
-    E: null,
-    F: null
+    D: null
   });
 
   // Past submissions history
@@ -350,48 +387,60 @@ export const App: React.FC = () => {
     submissions.filter((s) => s.verdict === 'Accepted').map((s) => s.problemId)
   );
 
+  const invisibleThemeToggle = (
+    <button
+      type="button"
+      aria-label="Toggle theme"
+      onClick={toggleTheme}
+      className="fixed bottom-0 right-0 w-9 h-9 opacity-0 cursor-default z-50 bg-transparent border-0 outline-none focus:outline-none"
+    />
+  );
+
   // If user has not yet entered the arena, render the full-screen entry gate
   if (!hasEnteredArena) {
     return (
-      <SecureArenaGate
-        onEnter={handleEnterArena}
-        onBack={handleGateBack}
-      />
+      <>
+        <SecureArenaGate
+          onEnter={handleEnterArena}
+          onBack={handleGateBack}
+        />
+        {invisibleThemeToggle}
+      </>
     );
   }
 
   // If exam is completed
   if (isExamCompleted) {
     return (
-      <div className="h-screen w-screen bg-[#0b0f19] text-slate-100 flex items-center justify-center p-6 select-none font-sans">
-        <div className="bg-[#111827] border border-[#1e293b] rounded-xl p-8 max-w-lg w-full text-center space-y-5 shadow-2xl">
-          <div className="w-16 h-16 bg-emerald-950/80 border border-emerald-800/80 rounded-full flex items-center justify-center mx-auto text-emerald-400">
+      <div className="h-screen w-screen bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 flex items-center justify-center p-6 select-none font-sans">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1e293b] rounded-xl p-8 max-w-lg w-full text-center space-y-5 shadow-2xl">
+          <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800/80 rounded-full flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
             <CheckCircle2 className="w-9 h-9" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-100">
+            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               Exam Submitted Successfully
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
-              Assessment CIE 2 5A to 5K 5th DEC 2026 has concluded.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Assessment CCO CIE-3 L to V Section DEC 2026 has concluded.
             </p>
           </div>
-          <div className="bg-[#0b0f19] border border-[#1e293b] rounded-lg p-4 space-y-2 text-xs font-mono">
-            <div className="flex justify-between text-slate-400">
+          <div className="bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-[#1e293b] rounded-lg p-4 space-y-2 text-xs font-mono">
+            <div className="flex justify-between text-slate-500 dark:text-slate-400">
               <span>Candidate ID:</span>
-              <span className="text-slate-200">21BCE1042</span>
+              <span className="text-slate-900 dark:text-slate-200">21BCE1042</span>
             </div>
-            <div className="flex justify-between text-slate-400">
+            <div className="flex justify-between text-slate-500 dark:text-slate-400">
               <span>Problems Solved:</span>
-              <span className="text-emerald-400 font-bold">{solvedProblemIds.size} / 6</span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-bold">{solvedProblemIds.size} / 4</span>
             </div>
-            <div className="flex justify-between text-slate-400">
+            <div className="flex justify-between text-slate-500 dark:text-slate-400">
               <span>Total Submissions:</span>
-              <span className="text-blue-400">{submissions.length}</span>
+              <span className="text-blue-600 dark:text-blue-400">{submissions.length}</span>
             </div>
-            <div className="flex justify-between text-slate-400">
+            <div className="flex justify-between text-slate-500 dark:text-slate-400">
               <span>Completion Timestamp:</span>
-              <span className="text-slate-300">{new Date().toLocaleString()}</span>
+              <span className="text-slate-700 dark:text-slate-300">{new Date().toLocaleString()}</span>
             </div>
           </div>
           <div className="flex items-center justify-center gap-2 text-xs text-slate-500">
@@ -400,18 +449,19 @@ export const App: React.FC = () => {
           </div>
           <button
             onClick={() => setIsExamCompleted(false)}
-            className="w-full py-2 bg-[#161e2e] hover:bg-[#1e293b] border border-[#1e293b] text-slate-300 rounded text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+            className="w-full py-2 bg-slate-100 dark:bg-[#161e2e] hover:bg-slate-200 dark:hover:bg-[#1e293b] border border-slate-200 dark:border-[#1e293b] text-slate-700 dark:text-slate-300 rounded text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Review Exam Interface</span>
           </button>
         </div>
+        {invisibleThemeToggle}
       </div>
     );
   }
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#090d16] text-slate-100">
+    <div className="h-screen w-screen overflow-hidden flex flex-col bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100">
       {/* 1. Top Navigation Bar */}
       <TopNavbar
         activeProblemId={activeProblemId}
@@ -456,10 +506,10 @@ export const App: React.FC = () => {
         {/* Draggable Vertical Splitter Handle */}
         <div
           onMouseDown={handleWorkspaceDividerMouseDown}
-          className="w-1.5 bg-[#090d16] hover:bg-blue-600/50 border-x border-[#1c2536] cursor-col-resize flex items-center justify-center group shrink-0 select-none z-10 transition-colors"
+          className="w-1.5 bg-[#f1f5f9] dark:bg-[#090d16] hover:bg-blue-500/40 dark:hover:bg-blue-600/50 border-x border-[#e2e8f0] dark:border-[#1c2536] cursor-col-resize flex items-center justify-center group shrink-0 select-none z-10 transition-colors"
           title="Drag left or right to resize workspace panes"
         >
-          <div className="w-0.5 h-8 bg-slate-600 group-hover:bg-blue-400 rounded-full transition-colors" />
+          <div className="w-0.5 h-8 bg-slate-300 dark:bg-slate-600 group-hover:bg-blue-500 dark:group-hover:bg-blue-400 rounded-full transition-colors" />
         </div>
 
         {/* Right Pane: Code Editor & Resizable Console */}
@@ -509,6 +559,8 @@ export const App: React.FC = () => {
         totalProblems={PROBLEMS.length}
         totalSubmissions={submissions.length}
       />
+
+      {invisibleThemeToggle}
     </div>
   );
 };
